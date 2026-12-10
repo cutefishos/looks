@@ -123,7 +123,8 @@ More capabilities will be added here as Cutefish opens them up.
 - A real capture of the whole screen on Cutefish, with the look applied:
   - light appearance and the default wallpaper;
   - the dock visible and the Control Center open.
-- If the screen is not 16:10, crop the center to 16:10, then scale to 1280x800.
+- If the screen is not 16:10, scale the whole capture to fit 1280x800 and
+  center it on `#1C1C1D`. Never crop: the menu bar and the dock must both show.
 - No other edits: no text, frames, arrows or retouching.
 - Nothing personal on screen. Close every window and dismiss notifications first.
 
