@@ -125,8 +125,9 @@ More capabilities will be added here as Cutefish opens them up.
   - the dock visible and the Control Center open.
 - If the screen is not 16:10, scale the whole capture to fit 1280x800 and
   center it on `#1C1C1D`. Never crop: the menu bar and the dock must both show.
+- Nothing personal on screen. Close every window and dismiss notifications
+  first. Blur what you cannot hide, such as the network name under Wi-Fi.
 - No other edits: no text, frames, arrows or retouching.
-- Nothing personal on screen. Close every window and dismiss notifications first.
 
 ## The pull request
 
