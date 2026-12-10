@@ -1,0 +1,58 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Schema is up to date
+        run: python3 scripts/make_schema.py --check
+
+      - name: Changes stay inside the author's packs
+        if: github.event_name == 'pull_request' && !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          outside=$(printf '%s\n' "$changed" | grep -iv "^packs/$AUTHOR/" || true)
+          if [ -n "$outside" ]; then
+            echo "Only files under packs/$AUTHOR/ may change:"
+            echo "$outside"
+            exit 1
+          fi
+          folders=$(printf '%s\n' "$changed" | cut -d/ -f1-3 | sort -u | grep . || true)
+          for folder in $folders; do
+            if [ -d "$folder" ]; then
+              python3 scripts/validate.py --author "$AUTHOR" "$folder"
+            fi
+          done
+
+      - name: Every pack is valid
+        run: python3 scripts/validate.py
+
+      - name: Packs match look.schema.json
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 - <<'PY'
+          import json, pathlib, jsonschema
+          schema = json.loads(pathlib.Path("look.schema.json").read_text())
+          paths = sorted(pathlib.Path("packs").glob("*/*/look.json")) + sorted(pathlib.Path("examples").glob("*/look.json"))
+          for path in paths:
+              jsonschema.validate(json.loads(path.read_text()), schema)
+          print(f"{len(paths)} look.json file(s) match the schema")
+          PY
