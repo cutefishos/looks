@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from looklib import check_pack
+from looklib import check_pack, icon_files
 
 FORMAT = 1
 
@@ -44,7 +44,7 @@ def main():
             continue
         look = json.loads((folder / "look.json").read_text(encoding="utf-8"))
         relative = folder.relative_to(root).as_posix()
-        looks.append({
+        entry = {
             "id": f"{folder.parent.name}/{folder.name}",
             "name": look["name"],
             "description": look.get("description", ""),
@@ -57,7 +57,13 @@ def main():
             "preview": f"{relative}/preview.png",
             "preview_sha256": sha256(folder / "preview.png"),
             "updated": updated(root, folder),
-        })
+        }
+        # Only for a look that brings its own: each file to fetch beside look.json.
+        icons = [{"path": f"{relative}/{path}", "name": path, "sha256": sha256(folder / path)}
+                 for path in icon_files(folder)]
+        if icons:
+            entry["icons"] = icons
+        looks.append(entry)
     looks.sort(key=lambda entry: entry["updated"] or "", reverse=True)
     newest = max((entry["updated"] for entry in looks if entry["updated"]), default=None)
     index = {"format": FORMAT, "generated": newest, "looks": looks}
