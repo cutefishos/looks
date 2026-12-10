@@ -1,5 +1,20 @@
 {
   "format": 1,
-  "generated": null,
-  "looks": []
+  "generated": "2026-12-10T13:48:30Z",
+  "looks": [
+    {
+      "id": "reionwong/vivid",
+      "name": "Vivid",
+      "description": "Clearer glass with strong refraction and colour, and heavier shadows.",
+      "author": "reionwong",
+      "version": "1.1.0",
+      "license": "CC0-1.0",
+      "schema": 1,
+      "look": "packs/reionwong/vivid/look.json",
+      "look_sha256": "5c9f2394f1600e739f911f6ad3c16790d05467619268a083d1b6759ac1746435",
+      "preview": "packs/reionwong/vivid/preview.png",
+      "preview_sha256": "9069be677ef54ffa0a00cdb18621565c9b2decdcab6bc04daba97d8601c1eaaf",
+      "updated": "2026-12-10T13:48:30Z"
+    }
+  ]
 }
