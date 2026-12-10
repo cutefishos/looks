@@ -1,0 +1,634 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cutefishos/looks/main/look.schema.json",
+  "title": "Cutefish look",
+  "description": "Style values for the Cutefish shell. Every component is optional; what a look leaves out keeps the default look's value.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "name",
+    "version",
+    "license"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "The look.json format version."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "description": "Name shown to users."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "One line shown under the name."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "MAJOR.MINOR.PATCH; raise it with every change."
+    },
+    "license": {
+      "enum": [
+        "BSD-3-Clause",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "CC0-1.0",
+        "MIT"
+      ],
+      "description": "License of this look, as an SPDX id."
+    },
+    "dock": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The dock.",
+      "properties": {
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted. A number, or [clear, default, tinted]: the values along the user's Dock glass tint setting.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 8,
+                  "description": ""
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 8,
+                    "description": ""
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            },
+            "refraction": {
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass. A number, or [clear, default, tinted]: the values along the user's Dock glass tint setting.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": ""
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": ""
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "description": "Color saturation of what shows through. 1 leaves it as it is. A number, or [clear, default, tinted]: the values along the user's Dock glass tint setting.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2,
+                  "description": ""
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2,
+                    "description": ""
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1. Or three colors [clear, default, tinted] along the Dock glass tint setting.",
+              "oneOf": [
+                {
+                  "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1. Or three colors [clear, default, tinted] along the Dock glass tint setting.",
+              "oneOf": [
+                {
+                  "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            }
+          },
+          "description": "The glass. A missing key keeps the default look's value."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.5,
+          "description": "Corner radius of the floating dock as a fraction of its thickness; 0.5 is fully round ends."
+        },
+        "shadow": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.5,
+          "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD."
+        }
+      }
+    },
+    "dock_tooltip": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The name bubbles shown over dock icons.",
+      "properties": {
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted."
+            },
+            "refraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass."
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2,
+              "description": "Color saturation of what shows through. 1 leaves it as it is."
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The glass. A missing key keeps the default look's value."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Corner radius, px. Inner corners follow one gap inside."
+        }
+      }
+    },
+    "menubar_panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The panels that open from the menu bar's status icons (Wi-Fi, Bluetooth, sound, battery).",
+      "properties": {
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted."
+            },
+            "refraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass."
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2,
+              "description": "Color saturation of what shows through. 1 leaves it as it is."
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The glass. A missing key keeps the default look's value."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Corner radius, px. Inner corners follow one gap inside."
+        }
+      }
+    },
+    "controlcenter": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The Control Center, its detail pages included.",
+      "properties": {
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted."
+            },
+            "refraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass."
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2,
+              "description": "Color saturation of what shows through. 1 leaves it as it is."
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The glass. A missing key keeps the default look's value."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Corner radius, px. Inner corners follow one gap inside."
+        }
+      }
+    },
+    "osd": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The volume and brightness indicator (OSD).",
+      "properties": {
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted."
+            },
+            "refraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass."
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2,
+              "description": "Color saturation of what shows through. 1 leaves it as it is."
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The glass. A missing key keeps the default look's value."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Corner radius, px. Inner corners follow one gap inside."
+        },
+        "shadow": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.5,
+          "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD."
+        }
+      }
+    }
+  }
+}
