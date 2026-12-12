@@ -135,6 +135,25 @@
               "maximum": 40,
               "description": "Width of the bent edge (the lip), logical px."
             },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
+            },
             "tint_light": {
               "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1. Or three colors [clear, default, tinted] along the Dock glass tint setting.",
               "oneOf": [
@@ -293,6 +312,25 @@
               "maximum": 40,
               "description": "Width of the bent edge (the lip), logical px."
             },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
+            },
             "tint_light": {
               "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
               "oneOf": [
@@ -386,6 +424,25 @@
               "minimum": 2,
               "maximum": 40,
               "description": "Width of the bent edge (the lip), logical px."
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
             },
             "tint_light": {
               "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
@@ -481,6 +538,25 @@
               "maximum": 40,
               "description": "Width of the bent edge (the lip), logical px."
             },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
+            },
             "tint_light": {
               "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
               "oneOf": [
@@ -527,6 +603,744 @@
           "minimum": 4,
           "maximum": 32,
           "description": "Corner radius, px. Inner corners follow one gap inside."
+        },
+        "presence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "open",
+            "close"
+          ],
+          "properties": {
+            "open": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stiffness",
+                "duration"
+              ],
+              "description": "The spring that brings the glass in.",
+              "properties": {
+                "stiffness": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "How fast the spring moves. Higher starts quicker and settles sooner."
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 50,
+                  "maximum": 2000,
+                  "description": "How long the animation runs, in milliseconds. The spring is fitted to end exactly then."
+                }
+              }
+            },
+            "close": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stiffness",
+                "duration"
+              ],
+              "description": "The spring that takes the glass out.",
+              "properties": {
+                "stiffness": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "How fast the spring moves. Higher starts quicker and settles sooner."
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 50,
+                  "maximum": 2000,
+                  "description": "How long the animation runs, in milliseconds. The spring is fitted to end exactly then."
+                }
+              }
+            },
+            "lens": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 4,
+              "description": "How the bent edge follows the spring. 1 follows it evenly; higher comes in later and goes out sooner."
+            },
+            "tint": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 4,
+              "description": "How the tint and saturation follow the spring. 1 follows it evenly; higher comes in later and goes out sooner."
+            },
+            "rim": {
+              "description": "How the edge reflection follows the spring. 1 follows it evenly; higher comes in later and goes out sooner. A number, or [open, close] for a different value each way.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 4,
+                  "description": ""
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4,
+                    "description": ""
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "swell": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.2,
+              "description": "How much larger the content is when it starts, as a fraction of its size. It settles to its own size. Negative starts smaller."
+            },
+            "rise": {
+              "type": "number",
+              "minimum": -32,
+              "maximum": 32,
+              "description": "How far above its place the content starts, logical px. It settles into place. Negative starts below."
+            }
+          },
+          "description": "How the glass comes in when the component opens and goes out when it closes. Left out, the component shows and hides at once. The blur always switches at once."
+        },
+        "modules": {
+          "enum": [
+            "grouped",
+            "separate"
+          ],
+          "description": "How the modules are drawn: \"grouped\" is tiles on one panel of glass, \"separate\" makes each module its own piece of glass on a grid."
+        },
+        "details": {
+          "enum": [
+            "slide",
+            "from_module"
+          ],
+          "description": "How a module's detail page comes in: \"slide\" slides it in from the side, \"from_module\" grows it out of the module that opened it."
+        },
+        "knob": {
+          "enum": [
+            "solid",
+            "lens"
+          ],
+          "description": "A slider's knob while it is held: \"solid\" leaves it as it is, \"lens\" lifts it into a clear lens over its track."
+        },
+        "appearance": {
+          "enum": [
+            "follow",
+            "dark"
+          ],
+          "description": "The colors the Control Center wears: \"follow\" is the user's light or dark appearance, \"dark\" keeps its glass dark and its text and icons white in both. With \"dark\" its materials use tint_dark in both appearances."
+        },
+        "icons": {
+          "enum": [
+            "theme",
+            "pack"
+          ],
+          "description": "Where the modules' artwork comes from: \"theme\" is the built-in artwork, \"pack\" reads the SVG files in the look's icons/ folder, each standing in for the built-in icon of the same name."
+        },
+        "module_on": {
+          "enum": [
+            "accent",
+            "white"
+          ],
+          "description": "How what is switched on is lit: \"accent\" is the accent color with a white icon, \"white\" is white with the icon in the accent color; a module that is all disc then takes a dark icon."
+        },
+        "module_radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Corner radius of the separate modules that are neither pills nor circles, px. Left out, they take this component's radius."
+        },
+        "media_radius": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Corner radius of the separate media module, px. Left out, it takes module_radius."
+        },
+        "module": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted."
+            },
+            "refraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass."
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2,
+              "description": "Color saturation of what shows through. 1 leaves it as it is."
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1, or 0-1 when appearance is \"dark\".",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1, or 0-1 when appearance is \"dark\".",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The glass of each module when modules is \"separate\". A missing key keeps the value of this component's material. Its tint alpha is 0.3-1, or 0-1 when appearance is \"dark\"."
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Backdrop blur strength (sigma, logical px). 0 is clear glass, 8 is fully frosted."
+            },
+            "refraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "How far the glass edge bends what is behind it, in px. 0 gives flat frosted glass."
+            },
+            "chroma": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Color fringe at the bent edge, as a fraction of the refraction. 0 is none."
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2,
+              "description": "Color saturation of what shows through. 1 leaves it as it is."
+            },
+            "rim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the bright reflection along the edge. 0 is none."
+            },
+            "bevel": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 40,
+              "description": "Width of the bent edge (the lip), logical px."
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
+            },
+            "tint_light": {
+              "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1, or 0-1 when appearance is \"dark\".",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "tint_dark": {
+              "description": "Color laid over the glass in dark appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1, or 0-1 when appearance is \"dark\".",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The glass of the separate media module, the largest one. A missing key keeps the value of module. Its tint alpha is 0.3-1, or 0-1 when appearance is \"dark\"."
+        },
+        "frost": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Blur of the frost (sigma, logical px). Left out, the frost has the modules' blur."
+            },
+            "spread": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 240,
+              "description": "How far the frost reaches past the modules before it has faded out, logical px. Left out or 0, there is no frost."
+            },
+            "shade": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5,
+              "description": "How much the frost darkens what is behind it. 0 is none."
+            }
+          },
+          "description": "A blurred field behind separate modules that fades out around them. Left out, there is none."
+        },
+        "colors_light": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ink": {
+              "description": "Text and icons of a separate module. Left out, the appearance's text color. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "fill": {
+              "description": "The flat fill of a separate module's disc that is off, and of the media module's empty cover. Left out, the disc of a grouped tile. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "fill_pressed": {
+              "description": "The same disc while it is pressed. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "chevron": {
+              "description": "The chevron a separate module shows under the pointer. Left out, the secondary text color. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "track": {
+              "description": "The unfilled part of a slider's thin line. Left out, the default slider's track. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "knob": {
+              "description": "The knob on a slider's thin line. Left out, the default slider's knob. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "knob_shadow": {
+              "description": "The shadow under that knob. Left out, the default slider's knob shadow. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "on_pressed": {
+              "description": "With module_on \"white\", the white disc while it is pressed. Left out, a light gray. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "on_glyph": {
+              "description": "With module_on \"white\", the icon on a switched-on module that is all disc. Left out, the light appearance's text color. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The Control Center's own colors in light appearance. A color left out is the default look's. Not used when appearance is \"dark\"."
+        },
+        "colors_dark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ink": {
+              "description": "Text and icons of a separate module. Left out, the appearance's text color. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "fill": {
+              "description": "The flat fill of a separate module's disc that is off, and of the media module's empty cover. Left out, the disc of a grouped tile. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "fill_pressed": {
+              "description": "The same disc while it is pressed. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "chevron": {
+              "description": "The chevron a separate module shows under the pointer. Left out, the secondary text color. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "track": {
+              "description": "The unfilled part of a slider's thin line. Left out, the default slider's track. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "knob": {
+              "description": "The knob on a slider's thin line. Left out, the default slider's knob. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "knob_shadow": {
+              "description": "The shadow under that knob. Left out, the default slider's knob shadow. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "on_pressed": {
+              "description": "With module_on \"white\", the white disc while it is pressed. Left out, a light gray. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "on_glyph": {
+              "description": "With module_on \"white\", the icon on a switched-on module that is all disc. Left out, the light appearance's text color. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0-1.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            }
+          },
+          "description": "The Control Center's own colors in dark appearance, and in both when appearance is \"dark\". A color left out is the default look's."
         }
       }
     },
@@ -574,6 +1388,25 @@
               "minimum": 2,
               "maximum": 40,
               "description": "Width of the bent edge (the lip), logical px."
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 64,
+              "description": "How deep the bent edge is, logical px. A deeper edge bends more. Left out, it follows the bevel: bevel * 16 / 14."
+            },
+            "profile": {
+              "type": "number",
+              "minimum": 1.5,
+              "maximum": 6,
+              "description": "How the bent edge rolls over. Low is a soft, even curve; high is a flat top with a tight turn at the edge."
+            },
+            "rim_style": {
+              "enum": [
+                "line",
+                "reflection"
+              ],
+              "description": "What the lit edge shows when rim is above 0: \"line\" is a plain bright line, \"reflection\" mirrors what lies past the opposite edge of the glass."
             },
             "tint_light": {
               "description": "Color laid over the glass in light appearance. A color: \"#RRGGBB\", \"#RRGGBBAA\" or [r, g, b, a] with components 0-1. Alpha 0.3-1.",
@@ -627,6 +1460,116 @@
           "minimum": 0.05,
           "maximum": 1.5,
           "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD."
+        },
+        "presence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "open",
+            "close"
+          ],
+          "properties": {
+            "open": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stiffness",
+                "duration"
+              ],
+              "description": "The spring that brings the glass in.",
+              "properties": {
+                "stiffness": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "How fast the spring moves. Higher starts quicker and settles sooner."
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 50,
+                  "maximum": 2000,
+                  "description": "How long the animation runs, in milliseconds. The spring is fitted to end exactly then."
+                }
+              }
+            },
+            "close": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stiffness",
+                "duration"
+              ],
+              "description": "The spring that takes the glass out.",
+              "properties": {
+                "stiffness": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "How fast the spring moves. Higher starts quicker and settles sooner."
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 50,
+                  "maximum": 2000,
+                  "description": "How long the animation runs, in milliseconds. The spring is fitted to end exactly then."
+                }
+              }
+            },
+            "lens": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 4,
+              "description": "How the bent edge follows the spring. 1 follows it evenly; higher comes in later and goes out sooner."
+            },
+            "tint": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 4,
+              "description": "How the tint and saturation follow the spring. 1 follows it evenly; higher comes in later and goes out sooner."
+            },
+            "rim": {
+              "description": "How the edge reflection follows the spring. 1 follows it evenly; higher comes in later and goes out sooner. A number, or [open, close] for a different value each way.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 4,
+                  "description": ""
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4,
+                    "description": ""
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "swell": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.2,
+              "description": "How much larger the content is when it starts, as a fraction of its size. It settles to its own size. Negative starts smaller."
+            },
+            "rise": {
+              "type": "number",
+              "minimum": -32,
+              "maximum": 32,
+              "description": "How far above its place the content starts, logical px. It settles into place. Negative starts below."
+            }
+          },
+          "description": "How the glass comes in when the component opens and goes out when it closes. Left out, the component shows and hides at once. The blur always switches at once."
+        },
+        "position": {
+          "enum": [
+            "top",
+            "bar_item"
+          ],
+          "description": "Where the indicator shows: \"top\" is the top of the screen, centered under the menu bar. \"bar_item\" hangs it under the menu bar item the level belongs to, as a slider module of the Control Center's."
         }
       }
     }

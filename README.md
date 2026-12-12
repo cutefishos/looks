@@ -2,7 +2,8 @@
 
 Community looks for Cutefish: style values for the dock, its tooltips, the
 menu bar panels, the Control Center and the OSD. A look is one JSON file and a
-preview image, with no code. The Customization app installs and applies them.
+preview image, optionally with SVG icons for the Control Center, and no code.
+The Customization app installs and applies them.
 
 To write a look, read [AGENTS.md](AGENTS.md). `look.schema.json` has the same
 rules for editors and generators. `examples/classic/look.json` lists every
