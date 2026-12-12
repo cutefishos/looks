@@ -1,7 +1,21 @@
 {
   "format": 1,
-  "generated": "2026-12-10T13:48:30Z",
+  "generated": "2026-12-12T12:25:38Z",
   "looks": [
+    {
+      "id": "gnugomez/lens",
+      "name": "Lens",
+      "description": "Clear glass with a soft lip that mirrors what lies across it, and a dark Control Center of separate modules that come and go on a spring.",
+      "author": "gnugomez",
+      "version": "1.1.0",
+      "license": "CC-BY-4.0",
+      "schema": 1,
+      "look": "packs/gnugomez/lens/look.json",
+      "look_sha256": "f8479795ceebf27e8e6b4bad24af8b3448ae27b464bb3334fae0af33a6869f1b",
+      "preview": "packs/gnugomez/lens/preview.png",
+      "preview_sha256": "03deddcdda6904c5b44da3340213c9ef60e4aa1056ada61cbbdac8a50636d348",
+      "updated": "2026-12-12T12:25:38Z"
+    },
     {
       "id": "reionwong/vivid",
       "name": "Vivid",
