@@ -73,14 +73,14 @@
   },
   "dock_tooltip": {
     "material": {
-      "blur": 6,
-      "refraction": 20,
+      "blur": 4,
+      "refraction": 12,
       "chroma": 0.03,
-      "saturation": 1.2,
+      "saturation": 2.0,
       "rim": 0,
       "rim_style": "line",
-      "bevel": 14,
-      "depth": 16,
+      "bevel": 8,
+      "depth": 9,
       "profile": 2.5,
       "tint_light": [
         1,
@@ -99,10 +99,10 @@
   },
   "menubar_panel": {
     "material": {
-      "blur": 6,
-      "refraction": 20,
+      "blur": 4,
+      "refraction": 36,
       "chroma": 0.03,
-      "saturation": 1.2,
+      "saturation": 2.0,
       "rim": 0,
       "rim_style": "line",
       "bevel": 14,
@@ -125,10 +125,10 @@
   },
   "controlcenter": {
     "material": {
-      "blur": 6,
-      "refraction": 20,
+      "blur": 4,
+      "refraction": 36,
       "chroma": 0.03,
-      "saturation": 1.2,
+      "saturation": 2.0,
       "rim": 0,
       "rim_style": "line",
       "bevel": 14,
@@ -157,10 +157,10 @@
   },
   "osd": {
     "material": {
-      "blur": 6,
-      "refraction": 20,
+      "blur": 4,
+      "refraction": 36,
       "chroma": 0.03,
-      "saturation": 1.2,
+      "saturation": 2.0,
       "rim": 0,
       "rim_style": "line",
       "bevel": 14,
