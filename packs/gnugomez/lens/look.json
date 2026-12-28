@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Lens",
-  "description": "Clear glass with a soft lip that mirrors what lies across it, and a dark Control Center of separate modules that come and go on a spring.",
-  "version": "1.1.0",
+  "description": "Clear glass with a soft lip, and a dark Control Center of separate modules that mirror what lies across them and come and go on a spring.",
+  "version": "1.1.1",
   "license": "CC-BY-4.0",
   "dock": {
     "material": {
@@ -23,7 +23,7 @@
         1.0
       ],
       "rim": 0.5,
-      "rim_style": "reflection",
+      "rim_style": "line",
       "bevel": 14,
       "profile": 2.5,
       "tint_light": [
