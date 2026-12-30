@@ -1,20 +1,20 @@
 {
   "format": 1,
-  "generated": "2026-12-12T12:25:38Z",
+  "generated": "2026-12-30T06:55:23Z",
   "looks": [
     {
       "id": "gnugomez/lens",
       "name": "Lens",
-      "description": "Clear glass with a soft lip that mirrors what lies across it, and a dark Control Center of separate modules that come and go on a spring.",
+      "description": "Clear glass with a soft lip, and a dark Control Center of separate modules that mirror what lies across them and come and go on a spring.",
       "author": "gnugomez",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "CC-BY-4.0",
       "schema": 1,
       "look": "packs/gnugomez/lens/look.json",
-      "look_sha256": "f8479795ceebf27e8e6b4bad24af8b3448ae27b464bb3334fae0af33a6869f1b",
+      "look_sha256": "f6410c290ec39504588c99ca1281c8a08728ee3009820578f5c500f1f159d06d",
       "preview": "packs/gnugomez/lens/preview.png",
       "preview_sha256": "03deddcdda6904c5b44da3340213c9ef60e4aa1056ada61cbbdac8a50636d348",
-      "updated": "2026-12-12T12:25:38Z"
+      "updated": "2026-12-30T06:55:23Z"
     }
   ]
 }
