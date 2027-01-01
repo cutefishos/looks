@@ -64,6 +64,8 @@ CONTROLCENTER_RANGE_HELP = {
     "module_radius": "Corner radius of the separate modules that are neither pills nor circles, px. Left out, "
                      "they take this component's radius.",
     "media_radius": "Corner radius of the separate media module, px. Left out, it takes module_radius.",
+    "module_shadow": "Shadow strength of the separate modules. It is painted in the room frost gives them, so it "
+                     "needs a frost with a spread. Left out, the modules cast no shadow.",
 }
 OSD_HELP = {
     "position": "Where the indicator shows: \"top\" is the top of the screen, centered under the menu bar. "
@@ -182,7 +184,8 @@ def component(name):
     }
     if "shadow" in limits:
         properties["shadow"] = number(*limits["shadow"], "Shadow strength. The default look uses 0.25 for the dock "
-                                                         "and 0.7 for the OSD.")
+                                                         "and 0.7 for the OSD. An OSD at bar_item casts "
+                                                         "one only when this is set.")
     if "presence" in limits:
         properties["presence"] = presence()
     if "modules" in limits:
