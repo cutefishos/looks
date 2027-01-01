@@ -138,6 +138,7 @@ keeps the same modules, and they do the same things.
 | `media` | a `material` object | the glass of the separate media module, laid over `module` |
 | `module_radius` | 4-32 px | corner radius of the separate modules that are neither pills nor circles. Left out, they take the component's `radius` |
 | `media_radius` | 4-32 px | corner radius of the separate media module. Left out, it takes `module_radius` |
+| `module_shadow` | 0.05-1.5 | how strong the soft shadow around each separate module is. It is painted in the room `frost` gives the modules, so it needs a `frost` with a `spread`. Left out, they cast none |
 | `frost` | an object | a blurred field behind separate modules |
 | `colors_light` | an object | the Control Center's own colors in light appearance |
 | `colors_dark` | an object | the same in dark appearance, and in both when `appearance` is `dark` |
@@ -257,8 +258,8 @@ panels are not part of the Control Center and still follow the appearance.
 
 `examples/classic/look.json` has `modules`, `details`, `knob`, `appearance`
 `icons` and `module_on` at their defaults. It leaves out `module`, `media`,
-`module_radius`, `media_radius` and `frost`, because the default look has no
-separate modules, and `colors_light` and `colors_dark`, because the default
+`module_radius`, `media_radius`, `module_shadow` and `frost`, because the
+default look has no separate modules, and `colors_light` and `colors_dark`, because the default
 colors follow the appearance.
 
 ### The Control Center's icons
@@ -340,8 +341,9 @@ Its glass is then the Control Center's `module` glass, with `osd`'s own
 `material` keys laid over it: set none to match the modules exactly. Its corner
 is `osd`'s `radius` when set, else the modules' (`module_radius`, else the
 Control Center's `radius`). It follows the Control Center's `appearance`,
-`icons`, `knob` and `module_on`. It casts no shadow, so `shadow` is not used.
-`presence` works as at the top.
+`icons`, `knob` and `module_on`. Like the modules it casts no
+shadow unless the look asks for one: set `shadow` for that. `presence` works as
+at the top.
 
 While the Control Center's `modules` is `separate`, the indicator is laid out
 as one of its slider modules: one cell high and as wide as the grid, the name
@@ -387,7 +389,7 @@ More capabilities will be added here as Cutefish opens them up.
 1. Copy `examples/classic/look.json`. It has every key at its default value,
    so you can see what each number is today. Delete the keys you do not
    change. It leaves out `presence`, `module`, `media`, `module_radius`,
-   `media_radius` and `frost`, which are off by default.
+   `media_radius`, `module_shadow` and `frost`, which are off by default.
 2. Put it at `packs/<your GitHub login>/<name>/look.json`. `<name>` is
    `[A-Za-z0-9._-]` and becomes part of the look's id.
 3. Check it: `python3 scripts/validate.py packs/<login>/<name>`. It needs only

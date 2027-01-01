@@ -138,6 +138,13 @@ class LookTest(unittest.TestCase):
         self.assertTrue(check_look(look(osd={"module_radius": 22})))
         self.assertTrue(check_look(look(menubar_panel={"media_radius": 22})))
 
+    def test_module_shadow(self):
+        for strength in (0.05, 1.5):
+            self.assertEqual(check_look(look(controlcenter={"module_shadow": strength})), [])
+        for strength in (0, 1.6, "1"):
+            self.assertTrue(check_look(look(controlcenter={"module_shadow": strength})))
+        self.assertTrue(check_look(look(osd={"module_shadow": 1})))
+
     def test_osd_position(self):
         self.assertEqual(check_look(look(osd={"position": "top"})), [])
         self.assertEqual(check_look(look(osd={"position": "bar_item"})), [])
@@ -191,7 +198,8 @@ class LookTest(unittest.TestCase):
         center = example["controlcenter"]
         self.assertEqual((center["modules"], center["details"], center["knob"]), ("grouped", "slide", "solid"))
         self.assertEqual((center["appearance"], center["icons"], center["module_on"]), ("follow", "theme", "accent"))
-        for key in ("module", "media", "frost", "module_radius", "media_radius", "colors_light", "colors_dark"):
+        for key in ("module", "media", "frost", "module_radius", "media_radius", "module_shadow",
+                    "colors_light", "colors_dark"):
             self.assertNotIn(key, center)
         self.assertEqual(example["osd"]["position"], "top")
 

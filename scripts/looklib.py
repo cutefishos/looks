@@ -78,6 +78,7 @@ CONTROLCENTER_CHOICES = {
 CONTROLCENTER_RANGES = {
     "module_radius": (4, 32),
     "media_radius": (4, 32),
+    "module_shadow": (0.05, 1.5),
 }
 # The Control Center's own colors under each appearance; one left out is the
 # default palette's.

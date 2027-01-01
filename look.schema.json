@@ -263,7 +263,7 @@
           "type": "number",
           "minimum": 0.05,
           "maximum": 1.5,
-          "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD."
+          "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD. An OSD at bar_item casts one only when this is set."
         }
       }
     },
@@ -760,6 +760,12 @@
           "minimum": 4,
           "maximum": 32,
           "description": "Corner radius of the separate media module, px. Left out, it takes module_radius."
+        },
+        "module_shadow": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.5,
+          "description": "Shadow strength of the separate modules. It is painted in the room frost gives them, so it needs a frost with a spread. Left out, the modules cast no shadow."
         },
         "module": {
           "type": "object",
@@ -1459,7 +1465,7 @@
           "type": "number",
           "minimum": 0.05,
           "maximum": 1.5,
-          "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD."
+          "description": "Shadow strength. The default look uses 0.25 for the dock and 0.7 for the OSD. An OSD at bar_item casts one only when this is set."
         },
         "presence": {
           "type": "object",
